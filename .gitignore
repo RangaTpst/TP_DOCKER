@@ -1,0 +1,22 @@
+# Données et volumes Docker
+jellyfin-data/
+config/
+!config/.gitkeep
+
+# Node modules
+site1/node_modules/
+site1/.next/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Docker
+*.env.local

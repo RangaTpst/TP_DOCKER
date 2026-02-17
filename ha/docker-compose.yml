@@ -1,0 +1,23 @@
+# Docker Compose pour Home Assistant (usage local/dev)
+# Même en dev, l'accès doit se faire via Traefik (aucun port exposé directement)
+# En production, utilisez le docker-compose.yml global à la racine du projet.
+
+version: '3.8'
+
+services:
+  ha:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: ha
+    volumes:
+      - ./config:/config  # Persistance de la configuration Home Assistant
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.ha.rule=Host(`ha.localhost`)"
+      - "traefik.http.services.ha.loadbalancer.server.port=8123"
+    networks:
+      - traefik
+    # Aucun port exposé, accès uniquement via Traefik
+
+networks:
+  traefik:
+    external: true

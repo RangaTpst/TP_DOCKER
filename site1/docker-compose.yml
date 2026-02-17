@@ -1,0 +1,28 @@
+
+# Docker Compose pour le service site1 (Next.js)
+# Ce fichier est utile pour le développement ou les tests isolés, mais en production, l'orchestration se fait via le docker-compose.yml global à la racine.
+version: '3.8'
+
+
+services:
+  site1:
+    build: .  # Construit l'image à partir du Dockerfile local (Next.js)
+    container_name: site1  # Nom explicite du conteneur
+    environment:
+      - NODE_ENV=production  # Variable d'environnement pour Next.js
+    labels:
+      # Active la détection Traefik pour ce service
+      - "traefik.enable=true"
+      # Règle de routage : ce service répondra à http://site1.localhost
+      - "traefik.http.routers.site1.rule=Host(`site1.localhost`)"
+      # Indique à Traefik que l'app écoute sur le port 3000 à l'intérieur du conteneur
+      - "traefik.http.services.site1.loadbalancer.server.port=3000"
+    networks:
+      - traefik  # Place le service sur le réseau partagé avec Traefik
+    # Pas de ports exposés : l'accès se fait uniquement via Traefik
+
+
+# Réseau Docker partagé avec Traefik (doit exister, ou être créé par le compose global)
+networks:
+  traefik:
+    external: true
